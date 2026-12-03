@@ -1,0 +1,13 @@
+{
+  "name": "moj-stan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prihodi, troškovi i statistika izdavanja stana",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
