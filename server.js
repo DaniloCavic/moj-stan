@@ -31,6 +31,12 @@ try {
 } catch (e) {
   console.log("Nova, prazna baza u", DB_FILE);
 }
+// jednokratno: kategorija "Noćenja" se sada zove "Izdavanje"
+{
+  let n = 0;
+  for (const e of Object.values(db.entries)) if (e.category === "Noćenja") { e.category = "Izdavanje"; n++; }
+  if (n) { save(); console.log("Preimenovano u Izdavanje:", n, "unosa"); }
+}
 if (!PERSISTENT) console.log("UPOZORENJE: nema Railway Volume-a – podaci će se izgubiti pri novom deploy-u.");
 if (!PASSWORD) console.log("UPOZORENJE: APP_PASSWORD nije postavljen – aplikacija neće pustiti nikoga da uđe.");
 
@@ -61,7 +67,7 @@ function clean(v) {
     type: v.type === "prihod" ? "prihod" : "trosak",
     amount,
     date,
-    category: String(v.category || "Ostalo").slice(0, 60),
+    category: String(v.category || "Ostalo").slice(0, 60).replace(/^Noćenja$/, "Izdavanje"),
     note: String(v.note || "").slice(0, 500),
     created: +v.created || Date.now(),
   };

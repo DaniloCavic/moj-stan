@@ -113,7 +113,12 @@ textarea{min-height:70px;resize:vertical}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
 label{display:block;font-size:14px;font-weight:600;margin:0 0 5px}
 .f{margin-bottom:14px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
+.row2 input,.row2 select{height:52px;min-height:52px;margin:0}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left;line-height:normal;padding:0 12px}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:.6}
+select{-webkit-appearance:none;appearance:none;padding:0 36px 0 12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235c6580' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;text-overflow:ellipsis;white-space:nowrap}
 .btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:13px 18px;min-height:50px;cursor:pointer;background:var(--brand);color:#fff}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.danger{background:transparent;color:var(--exp);border:1px solid var(--exp)}
@@ -292,7 +297,7 @@ label{display:block;font-size:14px;font-weight:600;margin:0 0 5px}
 {
 const CATS={
   trosak:["Renoviranje","Nameštaj i oprema","Posuđe i sitni inventar","Hemija i potrošni materijal","Računi i komunalije","Internet i TV","Čišćenje i veš","Popravke i održavanje","Provizija platforme","Porez i takse","Oglašavanje","Parking","Posteljina i dekoracija","Ostalo"],
-  prihod:["Noćenja","Dodatne usluge","Ostalo"]
+  prihod:["Izdavanje","Dodatne usluge","Ostalo"]
 };
 const MON=["jan","feb","mar","apr","maj","jun","jul","avg","sep","okt","nov","dec"];
 const PERIODS=[["month","Ovaj mesec"],["prev","Prošli mesec"],["d10","10 dana"],["d30","30 dana"],["year","Ova godina"],["all","Od početka"],["custom","Period…"]];
@@ -316,7 +321,7 @@ try{const v=localStorage.getItem("stan-view");if(VIEWS.some(x=>x[0]===v))view=v}
 // ---- podaci na serveru ----
 const OLD_KEY="moj-stan-v1",CACHE="moj-stan-cache",TOK="moj-stan-token";
 let meta={currency:"RSD",lastBackup:0},rev=0,persistent=true,lastSync=0;
-const clean=v=>({id:String(v.id||newId()),type:v.type==="prihod"?"prihod":"trosak",amount:Math.round((+v.amount||0)*100)/100,date:String(v.date||"").slice(0,10),category:String(v.category||"Ostalo").slice(0,60),note:String(v.note||"").slice(0,500),created:+v.created||Date.now()});
+const clean=v=>({id:String(v.id||newId()),type:v.type==="prihod"?"prihod":"trosak",amount:Math.round((+v.amount||0)*100)/100,date:String(v.date||"").slice(0,10),category:(c=>c==="Noćenja"?"Izdavanje":c)(String(v.category||"Ostalo").slice(0,60)),note:String(v.note||"").slice(0,500),created:+v.created||Date.now()});
 const valid=e=>/^\d{4}-\d\d-\d\d$/.test(e.date)&&e.amount>0;
 const newId=()=>"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
